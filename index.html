@@ -1,0 +1,1032 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>บ้านกลางป่า แบบร่าง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="แบบร่างบ้านหลังเล็ก 4.5 x 6 เมตร 3 ห้อง กลางป่า มีโมเดล 3D หมุนดูได้ 7 แบบ ทั้งบ้านโล่ง บ้านมีสวน หลังคาไม้เลื้อย หลังคาเขียว แปลน 2D ภาพตัด วิดีโอทัวร์ภายใน และแกลเลอรีภาพเรนเดอร์ โทนเขียวเอิร์ธโทน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* ผัง: คอลัมน์เดียวสไตล์เอกสารแบบ; โมเดลใหญ่ก่อน ตามด้วยแปลน วิดีโอ แกลเลอรี */
+:root{
+  --bg:#eceee3; --surface:#f6f7ef; --ink:#1e2b21; --muted:#56655a; --line:#cdd5c0;
+  --moss:#34553b; --sage:#a9b99a; --ochre:#8a6a24; --clay:#9a5339;
+  --t1:#dde6cf; --t2:#e9e3c8; --t3:#d3dfcb; --wall:#1e2b21; --paper:#f6f7ef;
+  --font:'IBM Plex Sans Thai',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111812; --surface:#18221a; --ink:#e6ebdf; --muted:#9db09f; --line:#2c3a2e;
+  --moss:#8fc096; --sage:#5d7a60; --ochre:#d2ad5c; --clay:#d08566;
+  --t1:#25351f; --t2:#33301c; --t3:#22332a; --wall:#e6ebdf; --paper:#18221a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111812; --surface:#18221a; --ink:#e6ebdf; --muted:#9db09f; --line:#2c3a2e;
+  --moss:#8fc096; --sage:#5d7a60; --ochre:#d2ad5c; --clay:#d08566;
+  --t1:#25351f; --t2:#33301c; --t3:#22332a; --wall:#e6ebdf; --paper:#18221a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:56px}
+header{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--ochre);text-transform:uppercase}
+h1{margin:0;font-size:clamp(40px,7vw,68px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.lede{margin:0;max-width:60ch;color:var(--muted);font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none}
+.facts li{display:flex;flex-direction:column;min-width:0}
+.facts b{font:500 22px/1.3 var(--mono)}
+.facts span{font-size:13px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+nav a{color:var(--moss);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:currentColor;outline:none}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{margin:0;font-size:26px;line-height:1.3;font-weight:600}
+.sub{margin:0;color:var(--muted);max-width:68ch}
+.viewer{position:relative;aspect-ratio:16/9;background:#cdd9c2;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.viewer canvas,.viewer img.poster{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.viewer canvas{touch-action:none;cursor:grab}
+.viewer .msg{position:absolute;left:12px;bottom:12px;right:12px;font-size:13px;color:#fff;background:rgba(30,43,33,.78);padding:6px 10px;border-radius:4px;width:fit-content;max-width:calc(100% - 24px)}
+.ctrls{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>.lab{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);min-width:64px;text-transform:uppercase}
+button.chip{font:500 14px/1 var(--font);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
+button.chip:hover{border-color:var(--moss)}
+button.chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--surface)}
+button.chip:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+:root[data-theme="dark"] button.chip[aria-pressed="true"]{color:#10190f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.chip[aria-pressed="true"]{color:#10190f}}
+label.sw{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+label.sw input{width:18px;height:18px;accent-color:var(--moss)}
+.vdesc{margin:0;font-size:15px}
+.vdesc b{font-weight:600}
+.drawings{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.card p.cap{margin:0 0 8px;font-size:13px;color:var(--muted)}
+svg.dwg{width:100%;height:auto;display:block}
+svg .wall{fill:var(--wall)} svg .paper{fill:var(--paper)}
+svg .r1{fill:var(--t1)} svg .r2{fill:var(--t2)} svg .r3{fill:var(--t3)}
+svg .thin{stroke:var(--wall);stroke-width:1.2;fill:none}
+svg .glass{stroke:var(--moss);stroke-width:2.4;fill:none}
+svg .swing{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+svg .dimln{stroke:var(--ochre);stroke-width:1.2;fill:none}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .dim{font-family:var(--mono);font-size:15px;fill:var(--ochre)}
+svg .lbl{font-size:23px;font-weight:600} svg .lbl2{font-size:14px;fill:var(--muted)}
+svg .note{font-size:13px;fill:var(--muted)}
+svg .furn{fill:none;stroke:var(--muted);stroke-width:1.1;opacity:.75}
+svg .roofp{fill:var(--clay);opacity:.9}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.4 var(--mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+td.n,th.n{font-family:var(--mono);white-space:nowrap}
+video{width:100%;aspect-ratio:16/9;background:#1d2b21;border-radius:6px;display:block;border:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;border:1px solid var(--line);display:block;background:#cdd9c2}
+figcaption{font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+figcaption b{font-weight:600}
+figcaption span{color:var(--muted);font-size:13px}
+.vgroup{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vgroup h3{margin:0;font-size:17px;font-weight:600}
+.vgroup .go{align-self:flex-start}
+.vrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ul.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.ask{border-left:3px solid var(--ochre);padding:4px 0 4px 14px;max-width:72ch}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;max-width:72ch}
+@media (max-width:860px){.drawings{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.viewer{aspect-ratio:4/3}.wrap{gap:44px;padding-block:28px 48px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">แบบร่างเพื่อศึกษา · 4.5 × 6.0 ม.</div>
+  <h1>บ้านกลางป่า</h1>
+  <p class="lede">บ้านหลังเล็ก 3 ห้องตามสเก็ตช์ของคุณ วางบนลานดินแดงกลางป่า ข้างบ่อบัว ดูได้ทั้งแบบโล่ง แบบมีสวน และแบบมีไม้เลื้อยบนหลังคา</p>
+  <ul class="facts">
+    <li><b>27.0</b><span>ตร.ม. (ขนาดนอกผนัง)</span></li>
+    <li><b>2.5 → 2.1</b><span>ม. เพดานลาด ห้อง 2 และ 3</span></li>
+    <li><b>3.00</b><span>ม. กระจกบานใหญ่ด้านหลัง</span></li>
+    <li><b>7</b><span>แบบตกแต่งให้เลือก</span></li>
+  </ul>
+  <nav aria-label="ไปยังส่วนต่างๆ"><a href="#viewer">โมเดล 3D</a><a href="#plan">แปลน 2D</a><a href="#tour">วิดีโอทัวร์</a><a href="#gallery">ภาพตัวอย่าง</a><a href="#assume">ข้อสมมติ</a></nav>
+</header>
+
+<section id="viewer" aria-labelledby="h-viewer">
+  <h2 id="h-viewer">โมเดล 3D</h2>
+  <p class="sub">ลากเพื่อหมุน เลื่อนล้อหรือบีบนิ้วเพื่อซูม เลือกแบบตกแต่งและมุมกล้องด้านล่าง</p>
+  <div class="viewer" id="vbox">
+    <img class="poster" id="poster" src="img/curtain-front.jpg" alt="ภาพบ้านแบบไม้เลื้อยคลุมหลังคา">
+    <canvas id="cv" hidden aria-label="โมเดล 3D บ้านกลางป่า หมุนดูได้"></canvas>
+    <div class="msg" id="vmsg">กำลังโหลดโมเดล 3D</div>
+  </div>
+  <div class="ctrls">
+    <div class="row" id="vchips" role="group" aria-label="แบบตกแต่ง"><span class="lab">แบบ</span></div>
+    <div class="row" id="cchips" role="group" aria-label="มุมกล้อง"><span class="lab">มุมมอง</span></div>
+    <div class="row"><label class="sw"><input type="checkbox" id="roofchk" checked> แสดงหลังคา</label></div>
+    <p class="vdesc" id="vdesc"></p>
+  </div>
+</section>
+
+<section id="plan" aria-labelledby="h-plan">
+  <h2 id="h-plan">แปลน 2D และภาพตัด</h2>
+  <p class="sub">ขนาดทุกตัวเลขเป็นเมตร ถอดจากสเก็ตช์มือ ผนังนอกหนา 0.15 ม. ผนังกั้นห้องหนา 0.10 ม.</p>
+  <div class="drawings">
+    <div class="card">
+      <h3>ผังพื้น</h3>
+      <p class="cap"><label class="sw"><input type="checkbox" id="furnchk" checked> แสดงเฟอร์นิเจอร์ตัวอย่าง</label></p>
+      <div id="planbox"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>ภาพตัด A-A</h3><p class="cap">ตัดผ่านห้อง 1 และห้อง 2 มองไปทางหลังบ้าน</p><div id="secbox"></div></div>
+      <div class="card tbl"><h3>รายการห้อง</h3>
+        <table>
+          <thead><tr><th>ห้อง</th><th class="n">ขนาด</th><th class="n">ตร.ม.</th><th>เพดาน</th><th>ช่องเปิด</th></tr></thead>
+          <tbody>
+            <tr><td>1 ทางเข้า</td><td class="n">2.7 × 3.0</td><td class="n">8.1</td><td>เรียบ 2.5</td><td>ประตูหน้า 0.8 บล็อกแก้ว 1.5 ทางโค้งไปห้อง 2</td></tr>
+            <tr><td>2 ครัว</td><td class="n">1.8 × 3.0</td><td class="n">5.4</td><td>ลาด 2.5 → 2.1</td><td>บานเลื่อน 2.0 × 1.9 ทางโค้ง 2 ด้าน</td></tr>
+            <tr><td>3 นั่งเล่น/นอน</td><td class="n">4.5 × 3.0</td><td class="n">13.5</td><td>ลาด 2.5 → 2.1</td><td>กระจก 3.0 ประตูหลัง 1.5 หน้าต่าง 1.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tour" aria-labelledby="h-tour">
+  <h2 id="h-tour">วิดีโอทัวร์ 30 วินาที</h2>
+  <p class="sub">เดินเข้าประตูหน้า ผ่านห้อง 1 ห้อง 2 ห้อง 3 แล้วออกระเบียงริมบ่อบัว มีเสียงบรรยากาศป่าเบาๆ</p>
+  <video controls preload="metadata" playsinline poster="img/tour-poster.jpg" src="video/tour.mp4"></video>
+</section>
+
+<section id="gallery" aria-labelledby="h-gal">
+  <h2 id="h-gal">ภาพตัวอย่าง 7 แบบ</h2>
+  <p class="sub">แต่ละแบบมี 2 มุม กดปุ่มเพื่อเปิดในโมเดล 3D แล้วหมุนดูเองได้ ภาพเป็นโมเดลสไตล์ไลต์โพลี ไม่ใช่ภาพถ่ายสมจริง</p>
+  <div class="gal" id="galbox"></div>
+  <div class="card" style="max-width:640px"><h3>มองจากบน เปิดหลังคา</h3><p class="cap">เห็นการจัดห้องและเฟอร์นิเจอร์ตัวอย่างทั้งหมด</p><img src="img/garden-plan.jpg" alt="มุมมองจากด้านบนของบ้านเปิดหลังคา เห็นห้อง 1 2 และ 3" style="width:100%;border-radius:5px;display:block"></div>
+</section>
+
+<section id="assume" aria-labelledby="h-as">
+  <h2 id="h-as">ข้อสมมติที่ใช้</h2>
+  <ul class="plain">
+    <li><b>หลังคา:</b> เพดานราบ 2.5 ม. ตั้งแต่ผนังซ้ายถึงผนังกั้นห้อง 1 แล้วลาดลงเหลือ 2.1 ม. ที่ผนังขวา ซึ่งตรงกับประตูบานเลื่อนสูง 1.9 ม.</li>
+    <li><b>ประตูหลัง 1.5 ม.:</b> บานเปิด 0.75 ม. และกระจกติดตายอีก 0.6 ม.</li>
+    <li><b>การใช้ห้อง:</b> ห้อง 1 ทางเข้า ห้อง 2 ครัวและมุมกินข้าว ห้อง 3 นั่งเล่นและนอน เฟอร์นิเจอร์เป็นตัวอย่างเท่านั้น</li>
+    <li><b>ระเบียง:</b> ไม้ยาว 2.3 ม. ในแบบที่มีระเบียง และ 5.2 ม. ในแบบริมบ่อที่ยื่นเหนือน้ำ</li>
+    <li><b>ที่ดิน:</b> ลานดินแดงและป่ารอบๆ วาดตามภาพและวิดีโอ ระยะบ่อและสะพานเป็นการประมาณ</li>
+  </ul>
+  <div class="ask">ช่วยยืนยันทิศลาดของหลังคาและการใช้งานห้อง 1 ถ้าไม่ตรงกับที่คิดไว้ ผมจะปรับแปลนและโมเดลให้</div>
+</section>
+<footer>แบบร่างเพื่อศึกษาและตัดสินใจเบื้องต้น ไม่ใช่แบบก่อสร้าง ก่อนสร้างจริงต้องให้สถาปนิกและวิศวกรที่มีใบอนุญาตตรวจ รวมถึงตรวจระยะร่นและข้อบัญญัติท้องถิ่น</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* บ้านกลางป่า — ฉาก 3D (three.js r128). 1 หน่วย = 1 เมตร
+   พิกัดแปลน: x = ซ้าย→ขวา 0..4.5, y = หลังบ้าน→หน้าบ้าน 0..6 (หน้าบ้านหัน +z)  */
+(function (global) {
+'use strict';
+const T = global.THREE;
+
+const W = 4.5, D = 6.0, BASE = 0.2, WT = 0.15, PT = 0.10, OV = 0.6, ROOFT = 0.2;
+// ความสูงใต้หลังคา: ราบ 2.5 ม. ถึง x=2.7 แล้วลาดลงเหลือ 2.1 ม. ที่ผนังขวา
+const U = x => (x <= 2.7 ? 2.5 : 2.5 - 0.4 * (x - 2.7) / 1.8);
+const TOPY = x => U(x) + ROOFT;
+const HOUSE_OFF = { x: -W / 2, z: -D / 2 };
+const POND = { cx: 10.5, cz: 1.6, rx: 4.6, rz: 3.4 };
+
+const VARIANTS = {
+  bare:    { name: 'บ้านโล่ง ผนังปูนขาว', short: 'โล่ง ปูนขาว', wall: 'plaster', roof: 'metal', garden: 0, deck: 0, seed: 11 },
+  timber:  { name: 'บ้านโล่ง ผนังไม้', short: 'โล่ง ผนังไม้', wall: 'wood', roof: 'metal', garden: 0, deck: 0, seed: 12 },
+  garden:  { name: 'สวนรอบบ้าน + ระเบียงไม้', short: 'สวน + ระเบียง', wall: 'wood', roof: 'metal', garden: 1, deck: 'land', seed: 13 },
+  curtain: { name: 'ไม้เลื้อยคลุมหลังคา ม่านห้อยชายคา', short: 'ไม้เลื้อยคลุมหลังคา', wall: 'plaster', roof: 'vines', vines: 'curtain', garden: 1, deck: 'land', seed: 14 },
+  green:   { name: 'หลังคาเขียว สวนบนหลังคา', short: 'หลังคาเขียว', wall: 'dark', roof: 'green', garden: 1, deck: 'land', seed: 15 },
+  pergola: { name: 'ระแนงไม้เลื้อยเหนือหลังคา ดอกเฟื่องฟ้า', short: 'ระแนง + เฟื่องฟ้า', wall: 'plaster', roof: 'metal', pergola: 1, garden: 1, deck: 'land', seed: 16 },
+  pond:    { name: 'ริมบ่อบัว ระเบียงยื่นเหนือน้ำ', short: 'ริมบ่อบัว', wall: 'wood', roof: 'vines', vines: 'blanket', garden: 1, deck: 'water', seed: 17 },
+};
+
+const CAMS = {
+  front:  { label: 'หน้าบ้าน',      pos: [-5.6, 2.5, 8.4], tgt: [0.2, 1.3, 0.3] },
+  rear:   { label: 'หลังบ้าน (กระจกใหญ่)', pos: [6.0, 2.4, -7.8], tgt: [-0.2, 1.3, 0] },
+  east:   { label: 'ด้านบ่อบัว',    pos: [9.4, 2.6, 8.0], tgt: [1.4, 1.1, 0.8] },
+  aerial: { label: 'มุมสูง',        pos: [-7.0, 10.0, 10.0], tgt: [0.5, 0.4, 0] },
+  plan:   { label: 'มองจากบน (เปิดหลังคา)', pos: [0.2, 14.5, 2.4], tgt: [0.2, 0, 0] },
+};
+
+// เส้นทางกล้องวิดีโอทัวร์: [วินาที, ตำแหน่งแปลน x, y, สูงจริง(ม.), เป้าหมาย x, y, สูง, มุมกล้อง]
+const TOUR = [
+  [0.0, -4.8, 12.2, 2.4, 1.2, 4.6, 1.7, 48],
+  [4.0, -1.8, 9.2, 1.9, 0.6, 5.6, 1.6, 48],
+  [6.5, 0.6, 7.0, 1.75, 1.3, 4.0, 1.6, 58],
+  [8.3, 1.05, 5.1, 1.75, 0.3, 3.9, 1.3, 62],
+  [10.0, 1.9, 4.2, 1.75, 2.8, 3.55, 1.6, 62],
+  [11.5, 2.9, 3.6, 1.75, 4.0, 4.4, 1.6, 62],
+  [13.0, 3.5, 4.1, 1.75, 4.5, 4.7, 1.5, 62],
+  [14.5, 3.8, 3.55, 1.75, 3.8, 1.8, 1.65, 62],
+  [16.5, 3.8, 2.1, 1.75, 1.5, 0.3, 1.5, 62],
+  [19.0, 2.5, 1.5, 1.7, 0.9, 0.2, 1.3, 62],
+  [21.0, 2.0, 1.9, 1.65, 0.4, 1.4, 0.9, 62],
+  [23.0, 3.2, 2.6, 1.7, 3.9, 4.4, 1.6, 62],
+  [24.8, 3.8, 4.1, 1.7, 5.6, 4.6, 1.4, 62],
+  [27.0, 5.7, 4.6, 1.8, 9.5, 3.8, 0.8, 55],
+  [30.0, 9.2, 8.6, 3.4, 1.6, 3.0, 1.9, 46],
+];
+function planW(x, y) { return [x + HOUSE_OFF.x, y + HOUSE_OFF.z]; }
+function tourAt(t) {
+  const n = TOUR.length; t = Math.max(0, Math.min(TOUR[n - 1][0], t));
+  let i = 0; while (i < n - 2 && t > TOUR[i + 1][0]) i++;
+  const a = TOUR[i], b = TOUR[i + 1], h = b[0] - a[0], u = (t - a[0]) / h;
+  function tan(k) {
+    if (k <= 0 || k >= n - 1) return null;
+    return TOUR[k + 1].map(function (v, c) { return (v - TOUR[k - 1][c]) / (TOUR[k + 1][0] - TOUR[k - 1][0]); });
+  }
+  const ma = tan(i), mb = tan(i + 1);
+  const h00 = 2 * u * u * u - 3 * u * u + 1, h10 = u * u * u - 2 * u * u + u, h01 = -2 * u * u * u + 3 * u * u, h11 = u * u * u - u * u;
+  const v = [];
+  for (let c = 1; c < 8; c++) v.push(h00 * a[c] + h01 * b[c] + h * ((ma ? ma[c] : 0) * h10 + (mb ? mb[c] : 0) * h11));
+  const p = planW(v[0], v[1]), g = planW(v[3], v[4]);
+  return { pos: [p[0], v[2], p[1]], tgt: [g[0], v[5], g[1]], fov: v[6] };
+}
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- วัสดุและพื้นผิว ---------- */
+function mat(color, o) { return new T.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.9, metalness: 0 }, o || {})); }
+function canvasTex(w, h, draw, rx, ry) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(c);
+  t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; t.anisotropy = 8;
+  if (rx) t.repeat.set(rx, ry || rx);
+  return t;
+}
+function woodTex(base, seed, horizontal, boards) {
+  return canvasTex(256, 256, function (g, w, h) {
+    const r = rng(seed || 3), n = boards || 5;
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) {
+      const sh = (r() - 0.5) * 0.22;
+      g.fillStyle = sh > 0 ? 'rgba(255,240,210,' + sh + ')' : 'rgba(0,0,0,' + (-sh) + ')';
+      if (horizontal) g.fillRect(0, i * h / n, w, h / n); else g.fillRect(i * w / n, 0, w / n, h);
+      g.fillStyle = 'rgba(0,0,0,0.32)';
+      if (horizontal) g.fillRect(0, i * h / n, w, 2); else g.fillRect(i * w / n, 0, 2, h);
+      for (let k = 0; k < 14; k++) {
+        g.fillStyle = 'rgba(60,35,15,0.10)';
+        if (horizontal) g.fillRect(r() * w, i * h / n + 3 + r() * (h / n - 6), 20 + r() * 70, 1);
+        else g.fillRect(i * w / n + 3 + r() * (w / n - 6), r() * h, 1, 20 + r() * 70);
+      }
+    }
+  });
+}
+function speckTex(base, spots, seed, size) {
+  return canvasTex(size || 512, size || 512, function (g, w, h) {
+    const r = rng(seed);
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = spots[(r() * spots.length) | 0];
+      const s = 1 + r() * 4; g.globalAlpha = 0.25 + r() * 0.5;
+      g.fillRect(r() * w, r() * h, s * (0.6 + r()), s);
+    }
+    g.globalAlpha = 1;
+  });
+}
+function ribTex() {
+  return canvasTex(128, 128, function (g, w, h) {
+    g.fillStyle = '#3a3f43'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4; i++) { g.fillStyle = '#4b5156'; g.fillRect(i * 32 + 2, 0, 5, h); g.fillStyle = '#2b2f32'; g.fillRect(i * 32 + 9, 0, 2, h); }
+  });
+}
+
+const G = {
+  cyl: new T.CylinderGeometry(0.6, 1, 1, 7),
+  cyl8: new T.CylinderGeometry(1, 1, 1, 10),
+  ico1: new T.IcosahedronGeometry(1, 1),
+  ico0: new T.IcosahedronGeometry(1, 0),
+  cone: new T.ConeGeometry(1, 1, 8),
+  box: new T.BoxGeometry(1, 1, 1),
+};
+function mesh(geo, m, x, y, z, sx, sy, sz, parent, shadow) {
+  const o = new T.Mesh(geo, m);
+  o.position.set(x, y, z); o.scale.set(sx, sy, sz);
+  o.castShadow = shadow !== false; o.receiveShadow = true;
+  if (parent) parent.add(o);
+  return o;
+}
+// กล่องที่ระบุมุม (x,y แปลน) ขนาด w×d สูง h เริ่มที่ yb
+function fx(parent, x, y, w, d, h, m, yb, shadow) {
+  return mesh(G.box, m, x + w / 2, (yb || 0) + h / 2, y + d / 2, w, h, d, parent, shadow);
+}
+
+/* ---------- ป่า บ่อ ท้องฟ้า ---------- */
+function pondDist(x, z, margin) {
+  const a = (x - POND.cx) / (POND.rx + margin), b = (z - POND.cz) / (POND.rz + margin);
+  return a * a + b * b;
+}
+function segDist(px, pz, ax, az, bx, bz) {
+  const vx = bx - ax, vz = bz - az, l2 = vx * vx + vz * vz;
+  let t = ((px - ax) * vx + (pz - az) * vz) / l2; t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (ax + t * vx), pz - (az + t * vz));
+}
+
+function buildWorld(scene) {
+  const r = rng(7);
+  const world = new T.Group(); scene.add(world);
+
+  // ท้องฟ้า
+  const sky = new T.Mesh(new T.SphereGeometry(300, 24, 16), new T.ShaderMaterial({
+    side: T.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new T.Color(0x6f9bd0) }, mid: { value: new T.Color(0xd3e2d6) }, bot: { value: new T.Color(0xdfe6cf) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'uniform vec3 top,mid,bot; varying vec3 vP; void main(){ float h=clamp(vP.y,0.,1.); vec3 c=mix(mid,top,pow(h,.55)); if(vP.y<0.) c=bot; gl_FragColor=vec4(c,1.); }',
+  }));
+  world.add(sky);
+
+  // พื้นหญ้ากับลานดินแดง
+  const grass = new T.Mesh(new T.CircleGeometry(150, 48),
+    new T.MeshStandardMaterial({ map: speckTex('#5f7a3c', ['#50692f', '#7a8d48', '#455f2c', '#869651'], 5, 512), roughness: 1 }));
+  grass.material.map.repeat.set(30, 30);
+  grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; world.add(grass);
+
+  const sh = new T.Shape(); const N = 64;
+  for (let i = 0; i <= N; i++) {
+    const a = i / N * Math.PI * 2;
+    const rr = 10.4 + 1.5 * Math.sin(3 * a + 1) + 0.9 * Math.sin(5 * a + 2) + 0.5 * Math.sin(9 * a);
+    const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.92;
+    if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
+  }
+  const earthM = new T.MeshStandardMaterial({ map: speckTex('#9a5339', ['#a95f42', '#82412d', '#b06a4b', '#8e4a33'], 9, 512), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  earthM.map.repeat.set(5, 5);
+  const earth = new T.Mesh(new T.ShapeGeometry(sh), earthM);
+  earth.rotation.x = -Math.PI / 2; earth.position.set(2.5, 0.004, 0.5); earth.receiveShadow = true; world.add(earth);
+
+  // บ่อบัว
+  const water = new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshStandardMaterial({ color: 0x2c4a3e, roughness: 0.25, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  water.rotation.x = -Math.PI / 2; water.scale.set(POND.rx, POND.rz, 1); water.position.set(POND.cx, 0.02, POND.cz); water.receiveShadow = true; world.add(water);
+  const bank = new T.Mesh(new T.RingGeometry(0.96, 1.12, 40), new T.MeshStandardMaterial({ color: 0x5a6b34, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+  bank.rotation.x = -Math.PI / 2; bank.scale.set(POND.rx, POND.rz, 1); bank.position.set(POND.cx, 0.025, POND.cz); world.add(bank);
+
+  // ใบบัวและดอกบัว
+  const padM = new T.MeshStandardMaterial({ color: 0x5c8a3a, roughness: 0.8, side: T.DoubleSide });
+  const padG = new T.CircleGeometry(1, 12);
+  const NP = 110, pads = new T.InstancedMesh(padG, padM, NP), d = new T.Object3D(), col = new T.Color();
+  let placed = 0, flowers = [];
+  const BR = { ax: 10.7, az: 5.6, bx: 10.9, bz: -2.4 };
+  while (placed < NP) {
+    const a = r() * Math.PI * 2, rad = Math.sqrt(r()) * 0.93;
+    const x = POND.cx + Math.cos(a) * rad * POND.rx, z = POND.cz + Math.sin(a) * rad * POND.rz;
+    if (segDist(x, z, BR.ax, BR.az, BR.bx, BR.bz) < 0.7) continue;
+    const s = 0.22 + r() * 0.3;
+    d.position.set(x, 0.045 + r() * 0.01, z); d.rotation.set(-Math.PI / 2, 0, r() * 6); d.scale.set(s, s, s); d.updateMatrix();
+    pads.setMatrixAt(placed, d.matrix);
+    col.set(r() < 0.25 ? 0x7da63f : (r() < 0.5 ? 0x47713a : 0x5c8a3a)); pads.setColorAt(placed, col);
+    if (r() < 0.14) flowers.push([x, z]);
+    placed++;
+  }
+  pads.receiveShadow = true; world.add(pads);
+  const petalM = mat(0xe58fb6, { roughness: 0.6 });
+  flowers.forEach(function (f) {
+    mesh(G.cone, petalM, f[0], 0.17, f[1], 0.1, 0.2, 0.1, world, false).rotation.x = Math.PI;
+    mesh(G.ico0, mat(0xf3d36b), f[0], 0.12, f[1], 0.035, 0.035, 0.035, world, false);
+  });
+
+  // สะพานไม้ไผ่
+  const bx0 = BR.ax, bz0 = BR.az, bx1 = BR.bx, bz1 = BR.bz;
+  const L = Math.hypot(bx1 - bx0, bz1 - bz0), ang = Math.atan2(bx1 - bx0, bz1 - bz0);
+  const bridge = new T.Group(); bridge.position.set((bx0 + bx1) / 2, 0, (bz0 + bz1) / 2); bridge.rotation.y = ang; world.add(bridge);
+  const bam = mat(0xc9a84a, { roughness: 0.7 }), bamD = mat(0x9a7a30, { roughness: 0.8 });
+  const nPoles = Math.floor(L / 0.075);
+  const poles = new T.InstancedMesh(G.cyl8, bam, nPoles);
+  for (let i = 0; i < nPoles; i++) {
+    d.position.set(0, 0.48, -L / 2 + (i + 0.5) * (L / nPoles)); d.rotation.set(0, 0, Math.PI / 2); d.scale.set(0.034, 0.95, 0.034); d.updateMatrix(); poles.setMatrixAt(i, d.matrix);
+  }
+  poles.castShadow = true; bridge.add(poles);
+  [-0.5, 0.5].forEach(function (sx) {
+    mesh(G.cyl8, bamD, sx, 0.4, 0, 0.05, L, 0.05, bridge).rotation.x = Math.PI / 2;
+    mesh(G.cyl8, bam, sx, 1.05, 0, 0.03, L, 0.03, bridge).rotation.x = Math.PI / 2;
+    for (let z = -L / 2; z <= L / 2 + 0.01; z += 1.6) {
+      mesh(G.cyl8, bamD, sx, 0.5, z, 0.045, 1.1, 0.045, bridge);
+      mesh(G.cyl8, bamD, sx, 0.0, z, 0.05, 0.9, 0.05, bridge).position.y = 0.0;
+    }
+  });
+  const nL = 4;
+  for (let i = 0; i < nL; i++) { const z = -L / 2 + 0.4 + i * (L - 0.8) / (nL - 1); mesh(G.cyl8, bamD, 0, 0.3, z, 0.06, 1.1, 0.06, bridge).rotation.z = Math.PI / 2; }
+
+  // ป่า
+  const cams = Object.keys(CAMS).filter(function (k) { return k !== 'aerial' && k !== 'plan'; }).map(function (k) { return CAMS[k]; });
+  [[0, 1], [1, 2], [13, 14]].forEach(function (q) {
+    const a = planW(TOUR[q[0]][1], TOUR[q[0]][2]), b = planW(TOUR[q[1]][1], TOUR[q[1]][2]);
+    cams.push({ pos: [a[0], 0, a[1]], tgt: [b[0], 0, b[1]] });
+  });
+  const darkG = [0x21451e, 0x2a5426, 0x1d3a1d, 0x33602b, 0x3d6330], limeG = [0x869a2e, 0x9aac38, 0x728b2d, 0xa6b348], dryG = [0x74732f, 0x877f36, 0x8d6b2d, 0x5a6c32, 0x7f672e];
+  const trunkM = [mat(0x5a4636), mat(0x7b6f5d), mat(0x4a3b2f)];
+  const canM = {}; function cm(c) { return canM[c] || (canM[c] = mat(c, { flatShading: true, roughness: 0.95 })); }
+  function pick(a) { return a[(r() * a.length) | 0]; }
+  function tree(x, z, kind, near) {
+    const g = new T.Group(); g.position.set(x, 0, z);
+    let h, rad;
+    if (kind === 'lime') {
+      h = 4 + r() * 3; rad = 0.07 + r() * 0.05;
+      mesh(G.cyl, trunkM[2], 0, h / 2, 0, rad, h, rad, g, near);
+      const nb = 6 + ((r() * 4) | 0);
+      for (let i = 0; i < nb; i++) { const s = 0.6 + r() * 0.7; mesh(G.ico1, cm(pick(limeG)), (r() - 0.5) * 1.5, h * 0.45 + r() * h * 0.6, (r() - 0.5) * 1.5, s, s * 1.15, s, g, near); }
+    } else if (kind === 'dry') {
+      h = 6 + r() * 5; rad = 0.14 + r() * 0.1;
+      mesh(G.cyl, trunkM[1], 0, h / 2, 0, rad, h, rad, g, near);
+      const nb = 3 + ((r() * 3) | 0);
+      for (let i = 0; i < nb; i++) { const s = 1.1 + r() * 1.2; mesh(G.ico1, cm(pick(dryG)), (r() - 0.5) * 2.6, h - 0.5 + r() * 2.0, (r() - 0.5) * 2.6, s, s * 0.7, s, g, near); }
+    } else {
+      h = 5 + r() * 6; rad = 0.12 + r() * 0.12;
+      mesh(G.cyl, trunkM[0], 0, h / 2, 0, rad, h, rad, g, near);
+      const nb = 4 + ((r() * 3) | 0);
+      for (let i = 0; i < nb; i++) { const s = 1.2 + r() * 1.3; mesh(G.ico1, cm(pick(darkG)), (r() - 0.5) * 2.8, h - 1.6 + r() * 2.8, (r() - 0.5) * 2.8, s, s * 0.85, s, g, near); }
+    }
+    world.add(g);
+  }
+  let count = 0, guard = 0;
+  while (count < 230 && guard++ < 5000) {
+    const a = r() * Math.PI * 2, rr = 13 + Math.pow(r(), 1.4) * 30;
+    const x = 1 + Math.cos(a) * rr, z = 0.5 + Math.sin(a) * rr * 0.95;
+    if (pondDist(x, z, 1.8) < 1) continue;
+    let bad = false;
+    for (let i = 0; i < cams.length && !bad; i++) if (segDist(x, z, cams[i].pos[0], cams[i].pos[2], cams[i].tgt[0], cams[i].tgt[2]) < 5.2) bad = true;
+    if (bad) continue;
+    const q = r(); tree(x, z, q < 0.5 ? 'dark' : (q < 0.72 ? 'lime' : 'dry'), rr < 22); count++;
+  }
+  // ต้นไม้ใบเหลืองอมเขียวริมบ่อ (เหมือนภาพอ้างอิง)
+  [[-9.5, -3.5], [-8.2, 6.5], [-11, 1], [15.4, -3.0], [16.8, 1.0], [3.5, -11]].forEach(function (p) { tree(p[0], p[1], 'lime', true); });
+  // พุ่มไม้เตี้ย
+  for (let i = 0; i < 70; i++) {
+    const a = r() * Math.PI * 2, rr = 9 + r() * 22;
+    const x = 1 + Math.cos(a) * rr, z = 0.5 + Math.sin(a) * rr;
+    if (pondDist(x, z, 0.8) < 1) continue;
+    let bad = false;
+    for (let k = 0; k < cams.length && !bad; k++) if (segDist(x, z, cams[k].pos[0], cams[k].pos[2], cams[k].tgt[0], cams[k].tgt[2]) < 2.2) bad = true;
+    if (bad) continue;
+    const s = 0.5 + r() * 1.1; mesh(G.ico1, cm(pick(r() < 0.3 ? limeG : darkG)), x, s * 0.5, z, s * 1.2, s * 0.8, s * 1.2, world, false);
+  }
+  // แนวป่าไกลบังขอบฟ้า
+  for (let i = 0; i < 130; i++) {
+    const a = r() * Math.PI * 2, rr = 52 + r() * 40, s = 7 + r() * 6;
+    mesh(G.ico1, cm(pick(darkG)), 1 + Math.cos(a) * rr, s * 0.8, Math.sin(a) * rr, s * 1.4, s, s * 1.4, world, false);
+  }
+  return world;
+}
+
+/* ---------- ตัวบ้าน ---------- */
+function holePath(h) {
+  const p = new T.Path();
+  if (h.arch) {
+    const rr = (h.u1 - h.u0) / 2, vc = h.v1 - rr;
+    p.moveTo(h.u0, h.v0); p.lineTo(h.u1, h.v0); p.lineTo(h.u1, vc); p.absarc((h.u0 + h.u1) / 2, vc, rr, 0, Math.PI, false); p.lineTo(h.u0, h.v0);
+  } else { p.moveTo(h.u0, h.v0); p.lineTo(h.u1, h.v0); p.lineTo(h.u1, h.v1); p.lineTo(h.u0, h.v1); p.lineTo(h.u0, h.v0); }
+  return p;
+}
+function wallGeom(u0, u1, topFn, breaks, t, holes) {
+  const s = new T.Shape();
+  s.moveTo(u0, -BASE); s.lineTo(u1, -BASE);
+  const pts = [u1].concat(breaks.filter(function (b) { return b > u0 && b < u1; }).sort(function (a, b) { return b - a; }), [u0]);
+  pts.forEach(function (u) { s.lineTo(u, topFn(u)); });
+  holes.forEach(function (h) { s.holes.push(holePath(h)); });
+  return new T.ExtrudeGeometry(s, { depth: t, bevelEnabled: false });
+}
+function xWall(parent, u0, u1, yC, t, m, holes) {
+  const o = new T.Mesh(wallGeom(u0, u1, U, [2.7], t, holes), m);
+  o.position.set(0, 0, yC - t / 2); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+}
+function zWall(parent, u0, u1, xC, t, m, holes) {
+  const o = new T.Mesh(wallGeom(u0, u1, function () { return U(xC); }, [], t, holes), m);
+  o.rotation.y = -Math.PI / 2; o.position.set(xC + t / 2, 0, 0); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+}
+
+const GLASS = new T.MeshStandardMaterial({ color: 0x9cc4cc, transparent: true, opacity: 0.26, roughness: 0.05, metalness: 0.15, side: T.DoubleSide, depthWrite: false });
+const FRAME = mat(0x25292c, { roughness: 0.5, metalness: 0.4 });
+
+// หน้าต่าง/กระจกบนผนังแนว x (ที่ y=yC) — x0..x1, v0..v1
+function glassX(parent, x0, x1, v0, v1, yC, mullions) {
+  const w = x1 - x0, h = v1 - v0, f = 0.05;
+  mesh(G.box, GLASS, (x0 + x1) / 2, (v0 + v1) / 2, yC, w, h, 0.02, parent, false);
+  fx(parent, x0, yC - 0.05, w, 0.1, f, FRAME, v0, false); fx(parent, x0, yC - 0.05, w, 0.1, f, FRAME, v1 - f, false);
+  fx(parent, x0, yC - 0.05, f, 0.1, h, FRAME, v0, false); fx(parent, x1 - f, yC - 0.05, f, 0.1, h, FRAME, v0, false);
+  (mullions || []).forEach(function (x) { fx(parent, x - 0.02, yC - 0.045, 0.04, 0.09, h, FRAME, v0, false); });
+}
+function glassZ(parent, y0, y1, v0, v1, xC, mullions) {
+  const w = y1 - y0, h = v1 - v0, f = 0.05;
+  mesh(G.box, GLASS, xC, (v0 + v1) / 2, (y0 + y1) / 2, 0.02, h, w, parent, false);
+  fx(parent, xC - 0.05, y0, 0.1, w, f, FRAME, v0, false); fx(parent, xC - 0.05, y0, 0.1, w, f, FRAME, v1 - f, false);
+  fx(parent, xC - 0.05, y0, 0.1, f, h, FRAME, v0, false); fx(parent, xC - 0.05, y1 - f, 0.1, f, h, FRAME, v0, false);
+  (mullions || []).forEach(function (y) { fx(parent, xC - 0.045, y - 0.02, 0.09, 0.04, h, FRAME, v0, false); });
+}
+
+function buildHouse(cfg, parent, r) {
+  const house = new T.Group(); house.position.set(HOUSE_OFF.x, 0, HOUSE_OFF.z); parent.add(house);
+  const shell = new T.Group(); shell.position.y = BASE; house.add(shell);
+  const roofG = new T.Group(); shell.add(roofG);
+
+  // วัสดุผนัง
+  let wallM;
+  if (cfg.wall === 'wood') wallM = new T.MeshStandardMaterial({ map: woodTex('#b98d5a', 21, false, 5), roughness: 0.85 });
+  else if (cfg.wall === 'dark') wallM = new T.MeshStandardMaterial({ map: woodTex('#38302b', 22, false, 5), roughness: 0.9 });
+  else wallM = mat(0xece6d9, { roughness: 0.95 });
+  const inM = mat(0xc8cdb3, { roughness: 0.95 });
+
+  // พื้นและฐาน
+  fx(house, 0, 0, W, D, BASE, mat(0x8d8a84, { roughness: 1 }), 0);
+  const floorM = new T.MeshStandardMaterial({ map: woodTex('#c9a173', 31, true, 6), roughness: 0.8 }); floorM.map.repeat.set(2, 2);
+  fx(shell, WT, WT, W - 2 * WT, D - 2 * WT, 0.012, floorM, 0.0, false);
+  fx(house, 0.1, D, 1.1, 0.5, 0.09, mat(0x8d8a84, { roughness: 1 }), 0); // ขั้นบันไดหน้าประตู
+
+  // ผนังนอก
+  const rearH = [
+    { u0: WT, u1: 2.95, v0: 0.15, v1: 2.28 },        // กระจกบานใหญ่ 3 ม.
+    { u0: 3.05, u1: 4.35, v0: 0, v1: 2.0 },          // ประตูหลัง 1.5 ม.
+  ];
+  xWall(shell, 0, W, WT / 2, WT, wallM, rearH);
+  xWall(shell, 0, W, D - WT / 2, WT, wallM, [
+    { u0: 0.2, u1: 1.0, v0: 0, v1: 2.05 },           // ประตูหน้า
+    { u0: 1.1, u1: 2.6, v0: 0.8, v1: 2.2 },          // บล็อกแก้ว
+  ]);
+  zWall(shell, 0, D, WT / 2, WT, wallM, [{ u0: 0.7, u1: 1.7, v0: 0.9, v1: 2.1 }]);   // หน้าต่างห้อง 3
+  zWall(shell, 0, D, W - WT / 2, WT, wallM, [{ u0: 3.6, u1: 5.6, v0: 0, v1: 1.9 }]); // ประตูบานเลื่อน 2 ม.
+  // ผนังกั้นห้อง
+  xWall(shell, WT, W - WT, 3.0, PT, inM, [{ u0: 3.4, u1: 4.25, v0: 0, v1: 2.05, arch: true }]);
+  zWall(shell, 3.05, D - WT, 2.7, PT, inM, [{ u0: 3.1, u1: 4.0, v0: 0, v1: 2.05, arch: true }]);
+
+  // บุผนังด้านในสีเขียวเสจ
+  const lin = mat(0xa9b99a, { roughness: 0.95 });
+  [[0, W, 'x', WT, rearH],
+   [0, W, 'x', D - WT - 0.02, [{ u0: 0.2, u1: 1.0, v0: 0, v1: 2.05 }, { u0: 1.1, u1: 2.6, v0: 0.8, v1: 2.2 }]],
+   [0, D, 'z', WT + 0.02, [{ u0: 0.7, u1: 1.7, v0: 0.9, v1: 2.1 }]],
+   [0, D, 'z', W - WT, [{ u0: 3.6, u1: 5.6, v0: 0, v1: 1.9 }]]].forEach(function (L) {
+    const g = L[2] === 'x' ? wallGeom(L[0], L[1], U, [2.7], 0.02, L[4]) : wallGeom(L[0], L[1], function () { return U(L[3]); }, [], 0.02, L[4]);
+    const o = new T.Mesh(g, lin); o.receiveShadow = true;
+    if (L[2] === 'x') o.position.set(0, 0, L[3]); else { o.rotation.y = -Math.PI / 2; o.position.set(L[3], 0, 0); }
+    shell.add(o);
+  });
+  // กระจก-วงกบ
+  glassX(shell, WT, 2.95, 0.15, 2.28, WT / 2, [1.05, 2.0]);
+  glassX(shell, 3.05, 4.35, 0, 2.0, WT / 2, [3.6]);
+  fx(shell, 3.55, WT / 2 - 0.04, 0.05, 0.08, 2.0, FRAME, 0, false);
+  fx(shell, 4.2, WT / 2 - 0.05, 0.08, 0.04, 0.12, FRAME, 1.0, false); // มือจับ
+  glassZ(shell, 0.7, 1.7, 0.9, 2.1, WT / 2, []);
+  glassZ(shell, 3.6, 5.6, 0, 1.9, W - WT / 2, [4.6]);
+  fx(shell, W - WT / 2 - 0.05, 4.56, 0.1, 0.08, 0.05, FRAME, 0.9, false);
+  // ประตูหน้าไม้
+  const doorM = new T.MeshStandardMaterial({ map: woodTex('#7c5a38', 41, false, 4), roughness: 0.7 });
+  const door = new T.Group(); door.position.set(0.2, 0, D - WT / 2); shell.add(door);
+  mesh(G.box, doorM, 0.4, 1.025, 0, 0.8, 2.05, 0.06, door);
+  mesh(G.box, FRAME, 0.7, 1.0, 0.05, 0.04, 0.14, 0.04, door, false);
+  door.rotation.y = global.__doorOpen ? 1.75 : 0;
+  // ไฟภายใน
+  [[2.2, 2.0, 1.4, 0.55], [3.5, 2.0, 4.5, 0.4], [1.3, 2.05, 4.5, 0.45]].forEach(function (L) {
+    const pl = new T.PointLight(0xffe0b0, L[3], 7, 1.6); pl.position.set(L[0], L[1], L[2]); shell.add(pl);
+  });
+  // บล็อกแก้ว
+  const gbM = new T.MeshStandardMaterial({ color: 0xb7d9d2, transparent: true, opacity: 0.55, roughness: 0.15, metalness: 0.1 });
+  const cell = 0.1875, nx = 8, ny = 7;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const b = mesh(G.box, gbM, 1.1 + cell * (i + 0.5), 0.8 + 0.2 * (j + 0.5), D - WT / 2, cell - 0.012, 0.188, 0.11, shell, false);
+  }
+  fx(shell, 1.1, D - WT / 2 - 0.06, 1.5, 0.12, 0.03, FRAME, 0.77, false);
+  fx(shell, 1.1, D - WT / 2 - 0.06, 1.5, 0.12, 0.03, FRAME, 2.2, false);
+
+  // ผนังรองรับ + เพดาน
+  const ceilM = mat(0xf1eee1, { roughness: 1 });
+  const cs = new T.Shape();
+  cs.moveTo(0, U(0) - 0.03); cs.lineTo(2.7, U(2.7) - 0.03); cs.lineTo(W, U(W) - 0.03); cs.lineTo(W, U(W)); cs.lineTo(2.7, U(2.7)); cs.lineTo(0, U(0));
+  const ceil = new T.Mesh(new T.ExtrudeGeometry(cs, { depth: D, bevelEnabled: false }), ceilM); ceil.receiveShadow = true; roofG.add(ceil);
+
+  // หลังคา
+  const pr = new T.Shape(), xr = W + OV, xl = -OV;
+  pr.moveTo(xl, U(xl)); pr.lineTo(2.7, U(2.7)); pr.lineTo(xr, U(xr)); pr.lineTo(xr, U(xr) + ROOFT); pr.lineTo(2.7, TOPY(2.7)); pr.lineTo(xl, TOPY(xl));
+  const roofM = new T.MeshStandardMaterial({ map: ribTex(), roughness: 0.55, metalness: 0.35 }); roofM.map.repeat.set(1.3, 1.3);
+  const roof = new T.Mesh(new T.ExtrudeGeometry(pr, { depth: D + 2 * OV, bevelEnabled: false }), roofM);
+  roof.position.z = -OV; roof.castShadow = roof.receiveShadow = true; roofG.add(roof);
+  roofG.userData.roof = roof;
+  // ปิดขอบหลังคาด้วยไม้
+  const fasc = mat(0x5a4330, { roughness: 0.8 });
+  fx(roofG, xl, -OV, 0.04, D + 2 * OV, ROOFT + 0.02, fasc, U(xl) - 0.01, false);
+
+  // เฟอร์นิเจอร์ตัวอย่าง
+  furniture(shell);
+
+  // สวนบนหลังคาและไม้เลื้อย
+  if (cfg.roof === 'green') greenRoof(roofG, r);
+  if (cfg.roof === 'vines') roofVines(roofG, cfg.vines, r);
+  return { house: house, roofG: roofG, shell: shell, door: door };
+}
+
+function furniture(s) {
+  const wood = mat(0xa87a4a), white = mat(0xf3f1ea), grey = mat(0x7d8a80), dark = mat(0x3b3631), green = mat(0x4d7a46, { flatShading: true });
+  // ห้อง 3 — นอน/นั่งเล่น
+  fx(s, 0.2, 0.9, 2.1, 1.5, 0.28, wood, 0.012);
+  fx(s, 0.25, 0.95, 2.0, 1.4, 0.2, white, 0.29);
+  fx(s, 0.28, 1.05, 0.4, 0.55, 0.12, mat(0xdde6e0), 0.49); fx(s, 0.28, 1.65, 0.4, 0.55, 0.12, mat(0xdde6e0), 0.49);
+  fx(s, 1.3, 0.95, 1.0, 1.4, 0.03, mat(0x6c7f8c), 0.49);
+  fx(s, 0.2, 0.45, 0.4, 0.4, 0.45, wood, 0.012);
+  fx(s, 0.2, 2.6, 1.3, 0.35, 1.9, wood, 0.012);
+  fx(s, 2.4, 0.6, 2.0, 1.9, 0.012, grey, 0.012, false);
+  fx(s, 3.1, 2.05, 0.8, 0.75, 0.42, mat(0x5b7a6a), 0.012);
+  mesh(G.cyl8, wood, 2.7, 0.25, 1.4, 0.3, 0.5, 0.3, s);
+  mesh(G.ico1, green, 2.7, 0.75, 1.4, 0.25, 0.25, 0.25, s, false);
+  // ห้อง 2 — ครัว/มุมกินข้าว
+  fx(s, 2.8, 5.25, 1.5, 0.6, 0.9, white, 0.012); fx(s, 2.8, 5.25, 1.5, 0.6, 0.04, dark, 0.9);
+  fx(s, 2.8, 5.62, 1.5, 0.23, 0.4, wood, 1.5);
+  fx(s, 2.8, 4.2, 0.5, 1.0, 0.04, wood, 0.95); fx(s, 2.9, 4.3, 0.05, 0.05, 0.95, dark, 0.012); fx(s, 3.2, 5.05, 0.05, 0.05, 0.95, dark, 0.012);
+  [4.35, 4.75, 5.15].forEach(function (z) { mesh(G.cyl8, dark, 3.45, 0.3, z, 0.17, 0.6, 0.17, s); });
+  // ห้อง 1 — ทางเข้า/มุมนั่ง
+  fx(s, 0.2, 3.7, 0.85, 1.25, 0.4, mat(0x6d7a6a), 0.012); fx(s, 0.2, 3.7, 0.2, 1.25, 0.85, mat(0x6d7a6a), 0.012);
+  fx(s, 1.35, 4.2, 0.6, 0.6, 0.35, wood, 0.012);
+  fx(s, 1.6, 5.4, 0.95, 0.38, 0.45, wood, 0.012);
+  fx(s, 1.25, 3.2, 0.35, 0.3, 1.7, wood, 0.012);
+  mesh(G.cyl8, mat(0xb5603f), 2.3, 0.2, 3.35, 0.22, 0.4, 0.22, s);
+  mesh(G.ico1, green, 2.3, 0.62, 3.35, 0.32, 0.34, 0.32, s, false);
+  // ของตกแต่ง: โคมไฟแขวน ภาพติดผนัง พรม
+  const lamp = new T.MeshStandardMaterial({ color: 0xf3d9a0, emissive: 0xf0b860, emissiveIntensity: 0.9, roughness: 0.6 });
+  [[1.3, 1.7, 1.98], [3.55, 4.75, 1.95], [1.3, 4.5, 2.05]].forEach(function (L) {
+    mesh(G.cyl8, dark, L[0], (L[2] + 0.5 + 0.1) , L[1], 0.008, 0.9, 0.008, s, false);
+    mesh(G.cone, lamp, L[0], L[2], L[1], 0.2, 0.22, 0.2, s, false).rotation.x = Math.PI;
+  });
+  const art = [mat(0x6f8f5a), mat(0xc9a45c), mat(0x4f6b4a), mat(0xa4573a)];
+  fx(s, 1.6, 2.94, 0.5, 0.02, 0.4, wood, 1.35); fx(s, 1.64, 2.93, 0.42, 0.02, 0.32, art[0], 1.39);
+  fx(s, 2.25, 2.94, 0.35, 0.02, 0.5, wood, 1.3); fx(s, 2.28, 2.93, 0.29, 0.02, 0.44, art[1], 1.33);
+  fx(s, 0.16, 4.3, 0.02, 0.6, 0.45, wood, 1.3); fx(s, 0.175, 4.34, 0.02, 0.52, 0.37, art[2], 1.34);
+  fx(s, 1.05, 3.85, 1.35, 1.4, 0.012, mat(0x8a7a4e), 0.012, false);
+  fx(s, 2.8, 4.05, 0.02, 0.5, 0.35, wood, 1.4); fx(s, 2.795, 4.09, 0.02, 0.42, 0.27, art[3], 1.44);
+}
+
+/* ---------- ไม้เลื้อย หลังคาเขียว ---------- */
+function instLeaves(parent, count, place, palette, r, geo) {
+  const im = new T.InstancedMesh(geo || G.ico0, new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, flatShading: true }), count);
+  const d = new T.Object3D(), c = new T.Color();
+  for (let i = 0; i < count; i++) {
+    const p = place(i);
+    d.position.set(p.x, p.y, p.z); d.scale.set(p.s * (p.sx || 1), p.s * (p.sy || 0.6), p.s * (p.sz || 1));
+    d.rotation.set(r() * 6, r() * 6, r() * 6); d.updateMatrix(); im.setMatrixAt(i, d.matrix);
+    c.set(palette[(r() * palette.length) | 0]); c.offsetHSL((r() - 0.5) * 0.03, 0, (r() - 0.5) * 0.07); im.setColorAt(i, c);
+  }
+  im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
+  im.castShadow = true; im.receiveShadow = true; parent.add(im); return im;
+}
+const VINE_G = [0x2f6a2c, 0x3b7d33, 0x4c8c3a, 0x2a5a2a, 0x5a9a42];
+function noise2(x, z, k) { return 0.5 + 0.25 * Math.sin(x * 1.3 + k) + 0.25 * Math.sin(z * 0.9 + x * 0.5 + k * 2) ; }
+
+function hanging(parent, strands, r, flowerCol) {
+  // strands: [{x,y,z,len}]
+  const stems = new T.InstancedMesh(G.cyl8, mat(0x3d5a2a), strands.length), d = new T.Object3D();
+  strands.forEach(function (s, i) {
+    d.position.set(s.x, s.y - s.len / 2, s.z); d.rotation.set(0, 0, 0); d.scale.set(0.01, s.len, 0.01); d.updateMatrix(); stems.setMatrixAt(i, d.matrix);
+  }); parent.add(stems);
+  const pts = [];
+  strands.forEach(function (s) { const n = Math.max(3, Math.round(s.len / 0.13)); for (let k = 0; k < n; k++) pts.push({ x: s.x + (r() - 0.5) * 0.08, y: s.y - (k + 0.5) / n * s.len, z: s.z + (r() - 0.5) * 0.08, s: 0.07 + r() * 0.05, sy: 0.7 }); });
+  instLeaves(parent, pts.length, function (i) { return pts[i]; }, VINE_G, r);
+  if (flowerCol) {
+    const fl = []; strands.forEach(function (s) { if (r() < 0.55) fl.push({ x: s.x + (r() - 0.5) * 0.1, y: s.y - r() * s.len, z: s.z + (r() - 0.5) * 0.1, s: 0.045 + r() * 0.03, sy: 1 }); });
+    instLeaves(parent, fl.length, function (i) { return fl[i]; }, flowerCol, r);
+  }
+}
+
+function roofVines(roofG, mode, r) {
+  const pts = [];
+  const cover = mode === 'blanket' ? 0.18 : 0.42;
+  let tries = 0;
+  while (pts.length < (mode === 'blanket' ? 1700 : 1100) && tries++ < 20000) {
+    const x = -0.55 + r() * (W + 2 * OV - 0.1), z = -0.55 + r() * (D + 2 * OV - 0.1);
+    let n = noise2(x, z, 1.7);
+    if (mode === 'curtain') { n = n - 0.35 * Math.max(0, 1 - z / 3.2) - 0.0; if (z < 1.2) continue; if (x > 3.0 && z < 3.4) n -= 0.2; }
+    if (n < cover + 0.2) continue;
+    pts.push({ x: x, y: TOPY(x) + 0.03 + r() * 0.13, z: z, s: 0.1 + r() * 0.12, sy: 0.55 });
+  }
+  instLeaves(roofG, pts.length, function (i) { return pts[i]; }, VINE_G, r);
+  const fl = []; pts.forEach(function (p) { if (r() < 0.16) fl.push({ x: p.x, y: p.y + 0.11, z: p.z, s: 0.05 + r() * 0.03, sy: 1 }); });
+  instLeaves(roofG, fl.length, function (i) { return fl[i]; }, mode === 'blanket' ? [0xffffff, 0xf4f0d0, 0xf0b4d0] : [0xffffff, 0xf7f3d9], r);
+  // ม่านห้อยชายคา
+  const strands = [];
+  const nF = mode === 'blanket' ? 70 : 90;
+  for (let i = 0; i < nF; i++) { const x = -0.5 + r() * (W + 2 * OV - 0.1); if (noise2(x, 9, 3) < 0.45 && mode === 'curtain') continue; if (x > -0.1 && x < 1.5) continue; strands.push({ x: x, y: U(x) + 0.12, z: D + OV - 0.04 - r() * 0.06, len: 0.5 + r() * 1.3 }); }
+  for (let i = 0; i < 38; i++) { const z = -0.2 + r() * (D + OV); if (z > 3.1 && z < 6.3) continue; strands.push({ x: W + OV - 0.03, y: U(W + OV) + 0.14, z: z, len: 0.4 + r() * 1.0 }); }
+  for (let i = 0; i < 30; i++) { const z = 1.0 + r() * (D + OV - 1.0); strands.push({ x: -OV + 0.03, y: U(-OV) + 0.14, z: z, len: 0.5 + r() * 1.5 }); }
+  hanging(roofG, strands, r, mode === 'blanket' ? [0xf2b6d4, 0xffffff] : [0xffffff]);
+}
+
+function greenRoof(roofG, r) {
+  const xl = -OV, xr = W + OV;
+  const s = new T.Shape();
+  s.moveTo(xl, TOPY(xl)); s.lineTo(2.7, TOPY(2.7)); s.lineTo(xr, TOPY(xr)); s.lineTo(xr, TOPY(xr) + 0.12); s.lineTo(2.7, TOPY(2.7) + 0.12); s.lineTo(xl, TOPY(xl) + 0.12);
+  const m = new T.MeshStandardMaterial({ map: speckTex('#5f8a38', ['#4d7a2c', '#78a043', '#6b9a3a', '#e8e4a0'], 51, 256), roughness: 1 }); m.map.repeat.set(3, 3);
+  const layer = new T.Mesh(new T.ExtrudeGeometry(s, { depth: D + 2 * OV, bevelEnabled: false }), m);
+  layer.position.z = -OV; layer.castShadow = layer.receiveShadow = true; roofG.add(layer);
+  const pts = [];
+  for (let i = 0; i < 900; i++) { const x = xl + 0.05 + r() * (xr - xl - 0.1), z = -OV + 0.05 + r() * (D + 2 * OV - 0.1); pts.push({ x: x, y: TOPY(x) + 0.14, z: z, s: 0.07 + r() * 0.1, sy: 1.1 }); }
+  instLeaves(roofG, pts.length, function (i) { return pts[i]; }, [0x5d9441, 0x74a649, 0x4b8038, 0x88b04e], r, G.cone);
+  const fl = []; for (let i = 0; i < 160; i++) { const x = xl + 0.1 + r() * (xr - xl - 0.2), z = -OV + 0.1 + r() * (D + 2 * OV - 0.2); fl.push({ x: x, y: TOPY(x) + 0.22, z: z, s: 0.035 + r() * 0.03, sy: 1 }); }
+  instLeaves(roofG, fl.length, function (i) { return fl[i]; }, [0xfff3a0, 0xffffff, 0xf29bc0, 0xf5b04a], r);
+  const strands = []; for (let i = 0; i < 60; i++) { const x = xl + r() * (xr - xl); strands.push({ x: x, y: U(x) + 0.14, z: D + OV - 0.05, len: 0.25 + r() * 0.7 }); }
+  hanging(roofG, strands, r, null);
+}
+
+/* ---------- ระเบียง สวน ระแนง ---------- */
+function buildDeck(cfg, shell) {
+  const dm = new T.MeshStandardMaterial({ map: woodTex('#9c744a', 61, true, 6), roughness: 0.85 });
+  const len = cfg.deck === 'water' ? 5.2 : 2.3;
+  dm.map.repeat.set(len / 1.5, 2.6 / 1.5);
+  fx(shell, W, 3.2, len, 2.8, 0.1, dm, -BASE + 0.1, true).position.y = 0.0 - 0.05 + 0.0;
+  // ขาตอม่อ
+  const post = mat(0x6a5238);
+  for (let x = W + 0.2; x <= W + len - 0.1; x += 1.6) for (const z of [3.35, 5.85]) mesh(G.box, post, x, -0.6, z, 0.12, 1.0, 0.12, shell, false);
+  // ราวกันตก
+  const rail = mat(0x6a5238);
+  const ex = W + len;
+  fx(shell, ex - 0.06, 3.2, 0.06, 2.8, 0.05, rail, 0.95, false);
+  fx(shell, W, 5.94, len, 0.06, 0.05, rail, 0.95, false);
+  for (let x = W + 0.3; x <= ex; x += 0.9) fx(shell, x - 0.03, 5.94, 0.06, 0.06, 0.95, rail, 0.0, false);
+  for (let z = 3.3; z <= 6.0; z += 0.9) fx(shell, ex - 0.06, z, 0.06, 0.06, 0.95, rail, 0.0, false);
+  // เก้าอี้และโต๊ะ
+  const w = mat(0xb08556);
+  fx(shell, W + 0.7, 4.3, 0.9, 0.9, 0.04, w, 0.7); [[0, 0], [0.8, 0], [0, 0.8], [0.8, 0.8]].forEach(function (o) { fx(shell, W + 0.74 + o[0], 4.34 + o[1], 0.06, 0.06, 0.7, w, 0.0); });
+  mesh(G.cyl8, mat(0xd9d4c4), W + 0.35, 0.22, 4.75, 0.2, 0.44, 0.2, shell); mesh(G.cyl8, mat(0xd9d4c4), W + 1.95, 0.22, 4.75, 0.2, 0.44, 0.2, shell);
+}
+
+function shrub(parent, x, z, s, palette, r, fl) {
+  const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
+  for (let i = 0; i < 4; i++) {
+    const m = mat(palette[(r() * palette.length) | 0], { flatShading: true });
+    mesh(G.ico1, m, (r() - 0.5) * s * 0.9, s * 0.45 + r() * s * 0.2, (r() - 0.5) * s * 0.9, s * 0.55, s * 0.5, s * 0.55, g);
+  }
+  if (fl) for (let i = 0; i < 9; i++) mesh(G.ico0, mat(fl[(r() * fl.length) | 0]), (r() - 0.5) * s * 1.1, s * 0.6 + r() * s * 0.35, (r() - 0.5) * s * 1.1, 0.06, 0.06, 0.06, g, false);
+}
+
+function buildGarden(cfg, house, r) {
+  const g = new T.Group(); house.add(g);
+  g.position.y = 0;
+  const gr = [0x3f7a35, 0x4f8c3d, 0x2f6a2c, 0x6aa046, 0x2a5a2a];
+  const flowers = [[0xf29bc0, 0xffffff], [0xf5b04a, 0xffe08a], [0xd8588a, 0xf2b6d4], [0xffffff, 0xf7e9a0]];
+  // ทางก้าวหินจากประตูหน้า
+  const stone = mat(0xaaa59a, { roughness: 1 });
+  for (let i = 0; i < 12; i++) {
+    const t = i / 11, x = 0.6 - t * 3.4 + Math.sin(t * 3) * 0.5, z = D + 0.8 + t * 5.5;
+    mesh(G.cyl8, stone, x, 0.03, z, 0.3 + r() * 0.08, 0.06, 0.26 + r() * 0.06, g, false);
+  }
+  // แปลงปลูกหน้าบ้าน
+  const wood = mat(0x7c5a38);
+  [[1.3, D + 0.15, 1.5], [2.95, D + 0.15, 1.6]].forEach(function (b, i) {
+    fx(g, b[0], b[1], b[2], 0.55, 0.38, wood, 0, true);
+    fx(g, b[0] + 0.03, b[1] + 0.03, b[2] - 0.06, 0.49, 0.4, mat(0x4a3a2a), 0, false);
+    for (let k = 0; k < 4; k++) shrub(g, b[0] + 0.2 + k * (b[2] - 0.4) / 3, b[1] + 0.28, 0.5, gr, r, flowers[(i + k) % flowers.length]);
+  });
+  // กระถางและพุ่มไม้
+  [[-0.4, D + 0.35], [1.1, D + 1.4], [-0.7, 4.3]].forEach(function (p) {
+    mesh(G.cyl8, mat(0xb5603f), p[0], 0.25, p[1], 0.28, 0.5, 0.28, g); shrub(g, p[0], p[1], 0.55, gr, r, flowers[0]);
+  });
+  shrub(g, -1.3, 1.2, 1.1, gr, r, flowers[2]); shrub(g, -1.0, 2.4, 0.9, gr, r, flowers[1]); shrub(g, -1.4, -0.7, 1.2, gr, r, flowers[3]);
+  shrub(g, W + 0.7, -0.9, 1.0, gr, r, flowers[0]); shrub(g, W + 1.6, 0.2, 1.1, gr, r, flowers[1]);
+  shrub(g, 2.2, -1.1, 0.9, gr, r, flowers[3]);
+  // กล้วย / มะละกอ
+  const lf = mat(0x4f9040, { side: T.DoubleSide, flatShading: true });
+  [[-1.9, 4.6], [-2.2, 3.3], [-1.8, -1.6]].forEach(function (p) {
+    mesh(G.cyl, mat(0x6a8a45), p[0], 0.8, p[1], 0.1, 1.6, 0.1, g);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283, l = mesh(G.box, lf, p[0] + Math.cos(a) * 0.55, 1.65, p[1] + Math.sin(a) * 0.55, 0.9, 0.025, 0.32, g); l.rotation.y = -a; l.rotation.z = 0.35; }
+  });
+  // ต้นไม้ใบเหลืองอมเขียวข้างบ้าน
+  const lime = [0xa4b83b, 0xb7c94a, 0x8fae3a];
+  mesh(G.cyl, mat(0x5a4636), -3.6, 2.4, 0.8, 0.09, 4.8, 0.09, g);
+  for (let i = 0; i < 7; i++) { const s = 0.7 + r() * 0.5; mesh(G.ico1, mat(lime[i % 3], { flatShading: true }), -3.6 + (r() - 0.5) * 1.5, 2.6 + r() * 2.6, 0.8 + (r() - 0.5) * 1.5, s, s * 1.1, s, g); }
+  // สนามหญ้าเล็ก
+  const lawn = new T.Mesh(new T.CircleGeometry(1, 24), new T.MeshStandardMaterial({ color: 0x6f9a40, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  lawn.rotation.x = -Math.PI / 2; lawn.scale.set(2.2, 1.6, 1); lawn.position.set(-2.8, 0.012, 1.8); lawn.receiveShadow = true; g.add(lawn);
+}
+
+function buildPergola(house, r) {
+  const g = new T.Group(); house.add(g);
+  const wood = mat(0x6d5236, { roughness: 0.85 });
+  const H = 3.75, x0 = -0.95, x1 = W + 0.95, z0 = -0.95, z1 = D + 0.95;
+  [[x0, z0], [x1, z0], [x0, z1], [x1, z1], [x0, 3.0], [x1, 3.0]].forEach(function (p) { fx(g, p[0] - 0.07, p[1] - 0.07, 0.14, 0.14, H, wood, 0, true); });
+  fx(g, x0 - 0.1, z0 - 0.07, x1 - x0 + 0.2, 0.14, 0.2, wood, H, true); fx(g, x0 - 0.1, z1 - 0.07, x1 - x0 + 0.2, 0.14, 0.2, wood, H, true); fx(g, x0 - 0.1, 3.0 - 0.07, x1 - x0 + 0.2, 0.14, 0.2, wood, H, true);
+  for (let z = z0; z <= z1 + 0.01; z += 0.5) fx(g, x0 - 0.2, z - 0.035, x1 - x0 + 0.4, 0.07, 0.1, wood, H + 0.2, true);
+  // ไม้เลื้อย + ดอกเฟื่องฟ้า
+  const pts = [];
+  for (let i = 0; i < 1500; i++) {
+    const x = x0 - 0.2 + r() * (x1 - x0 + 0.4), z = z0 + r() * (z1 - z0);
+    if (noise2(x, z, 4.1) < 0.42) continue;
+    pts.push({ x: x, y: H + 0.34 + r() * 0.16, z: z, s: 0.1 + r() * 0.11, sy: 0.55 });
+  }
+  instLeaves(g, pts.length, function (i) { return pts[i]; }, VINE_G, r);
+  const fl = []; for (let i = 0; i < pts.length; i++) if (r() < 0.55) fl.push({ x: pts[i].x + (r() - 0.5) * 0.1, y: pts[i].y + 0.1, z: pts[i].z + (r() - 0.5) * 0.1, s: 0.05 + r() * 0.045, sy: 1 });
+  instLeaves(g, fl.length, function (i) { return fl[i]; }, [0xc4247c, 0xe0559a, 0xd4357f, 0xf0803c, 0xf5b3d3], r);
+  const strands = [];
+  for (let i = 0; i < 110; i++) { const side = r(); let x, z; if (side < 0.5) { x = x0 + r() * (x1 - x0); z = z1; } else if (side < 0.75) { x = x1; z = z0 + r() * (z1 - z0); } else { x = x0; z = z0 + r() * (z1 - z0); } strands.push({ x: x, y: H + 0.05, z: z, len: 0.5 + r() * 1.6 }); }
+  hanging(g, strands, r, [0xc4247c, 0xe0559a, 0xf5b3d3]);
+  // เสาเฟื่องฟ้าไต่ขึ้น
+  [[x1, z1], [x0, z1], [x1, z0]].forEach(function (p) {
+    const q = []; for (let i = 0; i < 26; i++) q.push({ x: p[0] + (r() - 0.5) * 0.35, y: 0.3 + i * 0.13, z: p[1] + (r() - 0.5) * 0.35, s: 0.09 + r() * 0.05, sy: 0.8 });
+    instLeaves(g, q.length, function (i) { return q[i]; }, VINE_G, r);
+    const f = q.filter(function () { return r() < 0.6; }).map(function (v) { return { x: v.x, y: v.y + 0.07, z: v.z, s: 0.05, sy: 1 }; });
+    instLeaves(g, f.length, function (i) { return f[i]; }, [0xc4247c, 0xe0559a], r);
+  });
+}
+
+/* ---------- ตัวควบคุมหลัก ---------- */
+function init(canvas, opts) {
+  opts = opts || {};
+  const renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: !!opts.preserve });
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.8;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(); scene.fog = new T.Fog(0xcdd9c2, 30, 120); scene.background = new T.Color(0xcdd9c2);
+  const camera = new T.PerspectiveCamera(40, 1.6, 0.1, 500);
+
+  scene.add(new T.HemisphereLight(0xcfe3ff, 0x7a5c3c, 0.62));
+  const sun = new T.DirectionalLight(0xffe0b0, 1.15); sun.position.set(-13, 15, 11); sun.castShadow = true;
+  sun.shadow.mapSize.set(opts.shadowSize || 2048, opts.shadowSize || 2048); const sc = sun.shadow.camera; sc.left = -17; sc.right = 17; sc.top = 17; sc.bottom = -17; sc.near = 1; sc.far = 70;
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target); sun.target.position.set(1, 0, 0);
+
+  buildWorld(scene);
+  let dyn = null, parts = null, cur = null, roofOn = true;
+  let controls = null;
+  if (T.OrbitControls) {
+    controls = new T.OrbitControls(camera, canvas); controls.enableDamping = false; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 3; controls.maxDistance = 38;
+    controls.addEventListener('change', function () { draw(); });
+  }
+  function draw() { renderer.render(scene, camera); }
+  function resize() {
+    const w = canvas.clientWidth || canvas.width, h = canvas.clientHeight || canvas.height;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix(); draw();
+  }
+  function setVariant(key) {
+    const cfg = VARIANTS[key]; if (!cfg) return; cur = key;
+    if (dyn) { scene.remove(dyn); }
+    dyn = new T.Group(); scene.add(dyn);
+    const r = rng(cfg.seed * 977);
+    parts = buildHouse(cfg, dyn, r);
+    if (cfg.deck) buildDeck(cfg, parts.shell);
+    if (cfg.garden) buildGarden(cfg, parts.house, r);
+    if (cfg.pergola) buildPergola(parts.house, r);
+    parts.roofG.visible = roofOn;
+    if (parts.house && cfg.pergola) { /* ระแนงคงอยู่แม้ซ่อนหลังคา */ }
+    draw();
+  }
+  function setRoof(on) { roofOn = !!on; if (parts) parts.roofG.visible = roofOn; draw(); }
+  let anim = null;
+  function setCam(name, animate) {
+    const c = CAMS[name]; if (!c) return;
+    const p1 = new T.Vector3().fromArray(c.pos), t1 = new T.Vector3().fromArray(c.tgt);
+    if (!animate) { camera.position.copy(p1); if (controls) { controls.target.copy(t1); controls.update(); } else camera.lookAt(t1); draw(); return; }
+    const p0 = camera.position.clone(), t0 = controls ? controls.target.clone() : t1.clone(), st = performance.now();
+    cancelAnimationFrame(anim);
+    (function step(now) {
+      let k = Math.min(1, (now - st) / 700); k = k * k * (3 - 2 * k);
+      camera.position.lerpVectors(p0, p1, k); const t = new T.Vector3().lerpVectors(t0, t1, k);
+      if (controls) { controls.target.copy(t); controls.update(); } else camera.lookAt(t);
+      draw(); if (k < 1) anim = requestAnimationFrame(step);
+    })(st);
+  }
+  function setDoor(open) { global.__doorOpen = !!open; if (parts) parts.door.rotation.y = open ? 1.75 : 0; }
+  function tour(t) {
+    const k = tourAt(t); camera.position.fromArray(k.pos); camera.fov = k.fov; camera.updateProjectionMatrix();
+    camera.lookAt(new T.Vector3().fromArray(k.tgt)); draw();
+  }
+  return { setVariant: setVariant, setRoof: setRoof, setCam: setCam, setDoor: setDoor, tour: tour, resize: resize, draw: draw, renderer: renderer, camera: camera, get current() { return cur; } };
+}
+
+global.CabinScene = { init: init, VARIANTS: VARIANTS, CAMS: CAMS, TOUR: TOUR, tourAt: tourAt };
+})(window);
+
+</script>
+<script>
+(function(){
+var VAR = {
+  bare:['บ้านโล่ง ผนังปูนขาว','ผนังปูนขาว หลังคาเมทัลชีทสีเข้ม ไม่มีสวน เห็นรูปทรงบ้านชัดที่สุด'],
+  timber:['บ้านโล่ง ผนังไม้','ผนังไม้ซีดาร์สีน้ำผึ้ง หลังคาเมทัลชีท เรียบง่ายกลืนกับป่า'],
+  garden:['สวนรอบบ้าน + ระเบียงไม้','ผนังไม้ แปลงดอกไม้หน้าบ้าน ทางหินก้าวเดิน กล้วย มะละกอ และระเบียงไม้หน้าประตูบานเลื่อน'],
+  curtain:['ไม้เลื้อยคลุมหลังคา ม่านห้อยชายคา','ไม้เลื้อยคลุมหลังคาเป็นหย่อมๆ ห้อยเป็นม่านที่ชายคา เว้นช่องไว้ตรงประตูหน้าและระเบียง'],
+  green:['หลังคาเขียว สวนบนหลังคา','ชั้นดินและหญ้าคลุมหลังคา มีดอกไม้เล็กๆ ผนังไม้เข้มให้สีเขียวเด่น'],
+  pergola:['ระแนงไม้เลื้อยเหนือหลังคา ดอกเฟื่องฟ้า','โครงระแนงไม้ยกสูงเหนือหลังคา ให้ไม้เลื้อยและดอกเฟื่องฟ้าให้ร่มและช่วยลดความร้อน'],
+  pond:['ริมบ่อบัว ระเบียงยื่นเหนือน้ำ','ระเบียงไม้ยาว 5.2 ม. ยื่นออกไปเหนือบ่อ หลังคาคลุมไม้เลื้อยหนาแน่นมีดอกขาวและชมพู']
+};
+var GAL = {bare:['front','rear'],timber:['front','rear'],garden:['front','east'],curtain:['front','east'],green:['front','aerial'],pergola:['front','rear'],pond:['east','front']};
+var CAMN = {front:'หน้าบ้าน',rear:'หลังบ้าน',east:'ด้านบ่อบัว',aerial:'มุมสูง',plan:'จากบน เปิดหลังคา'};
+function $(i){return document.getElementById(i)}
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var api=null, cur='curtain';
+
+/* ---------- ปุ่มเลือก ---------- */
+function mk(parent,label,key,group){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=label;b.dataset.k=key;b.setAttribute('aria-pressed','false');parent.appendChild(b);return b}
+Object.keys(VAR).forEach(function(k){mk($('vchips'),VAR[k][0].split(' ')[0]==='บ้านโล่ง'?VAR[k][0].replace('บ้านโล่ง ','โล่ง '):VAR[k][0].split(' ')[0]==='ไม้เลื้อยคลุมหลังคา'?'ไม้เลื้อยคลุมหลังคา':VAR[k][0].split(' +')[0].split(' ระเบียง')[0],k)});
+var short={bare:'โล่ง ปูนขาว',timber:'โล่ง ผนังไม้',garden:'สวน + ระเบียง',curtain:'ไม้เลื้อยคลุมหลังคา',green:'หลังคาเขียว',pergola:'ระแนง + เฟื่องฟ้า',pond:'ริมบ่อบัว'};
+Array.prototype.forEach.call($('vchips').querySelectorAll('button'),function(b){b.textContent=short[b.dataset.k]});
+['front','rear','east','aerial','plan'].forEach(function(k){mk($('cchips'),CAMN[k],k)});
+function mark(){Array.prototype.forEach.call($('vchips').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===cur)});
+  $('vdesc').innerHTML='<b>'+VAR[cur][0]+'</b> '+VAR[cur][1]}
+function pick(k,fromGallery){cur=k;mark();if(api)api.setVariant(k);else $('poster').src='img/'+k+'-'+GAL[k][0]+'.jpg';
+  if(fromGallery)$('viewer').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+$('vchips').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.k)});
+$('cchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!api)return;
+  Array.prototype.forEach.call($('cchips').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)});
+  var plan=b.dataset.k==='plan';$('roofchk').checked=!plan;api.setRoof(!plan);api.setCam(b.dataset.k,!reduce)});
+$('roofchk').addEventListener('change',function(){if(api)api.setRoof(this.checked)});
+mark();
+
+/* ---------- แกลเลอรี ---------- */
+var g=$('galbox');
+Object.keys(VAR).forEach(function(k){
+  var d=document.createElement('div');d.className='vgroup';
+  d.innerHTML='<h3>'+VAR[k][0]+'</h3><div class="vrow">'+GAL[k].map(function(c){return '<figure><img loading="lazy" src="img/'+k+'-'+c+'.jpg" alt="'+VAR[k][0]+' มุม'+CAMN[c]+'"><figcaption><span>'+CAMN[c]+'</span></figcaption></figure>'}).join('')+'</div><button type="button" class="chip go" data-k="'+k+'">ดูแบบนี้ในโมเดล 3D</button>';
+  g.appendChild(d)});
+g.addEventListener('click',function(e){var b=e.target.closest('button.go');if(b)pick(b.dataset.k,true)});
+
+/* ---------- 3D ---------- */
+function start(){
+  if(api||!window.THREE||!window.CabinScene)return;
+  try{
+    var cv=$('cv');cv.hidden=false;
+    api=CabinScene.init(cv,{});api.resize();
+    api.setVariant(cur);api.setCam('front',false);api.setRoof(true);
+    $('poster').style.display='none';$('vmsg').style.display='none';
+    Array.prototype.forEach.call($('cchips').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x.dataset.k==='front')});
+    if(window.ResizeObserver)new ResizeObserver(function(){api.resize()}).observe($('vbox'));
+    else addEventListener('resize',function(){api.resize()});
+  }catch(err){cv.hidden=true;$('vmsg').textContent='เบราว์เซอร์นี้เปิดโมเดล 3D ไม่ได้ ดูภาพตัวอย่างด้านล่างแทน'}
+}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();start()}},{rootMargin:'200px'});io.observe($('vbox'))}else start();
+addEventListener('load',function(){if(!api&&!('IntersectionObserver' in window))start()});
+
+/* ---------- แปลน 2D ---------- */
+var S=100,OX=190,OY=150,Wd=4.5,Dp=6,T=.15,P=.1;
+function X(x){return +(OX+x*S).toFixed(1)}function Y(y){return +(OY+y*S).toFixed(1)}
+function R(x,y,w,h,c,x2){return '<rect x="'+X(x)+'" y="'+Y(y)+'" width="'+(w*S).toFixed(1)+'" height="'+(h*S).toFixed(1)+'" class="'+c+'"'+(x2||'')+'/>'}
+function L(x1,y1,x2,y2,c){return '<line x1="'+X(x1)+'" y1="'+Y(y1)+'" x2="'+X(x2)+'" y2="'+Y(y2)+'" class="'+c+'"/>'}
+function TX(x,y,t,c,a){return '<text x="'+X(x)+'" y="'+Y(y)+'" class="'+c+'" text-anchor="'+(a||'middle')+'">'+t+'</text>'}
+function dimH(x0,x1,y,t){var a=X(x0),b=X(x1),yy=Y(y);return '<path class="dimln" d="M'+a+' '+yy+'H'+b+'M'+a+' '+(yy-6)+'v12M'+b+' '+(yy-6)+'v12"/><text class="dim" x="'+((a+b)/2)+'" y="'+(yy-7)+'" text-anchor="middle">'+t+'</text>'}
+function dimV(x,y0,y1,t,right){var xx=X(x),a=Y(y0),b=Y(y1);return '<path class="dimln" d="M'+xx+' '+a+'V'+b+'M'+(xx-6)+' '+a+'h12M'+(xx-6)+' '+b+'h12"/><text class="dim" x="'+(xx+(right?9:-9))+'" y="'+((a+b)/2+5)+'" text-anchor="'+(right?'start':'end')+'">'+t+'</text>'}
+function plan(){
+  var s='<svg class="dwg" viewBox="0 0 760 930" role="img" aria-label="ผังพื้นบ้าน 4.5 คูณ 6 เมตร แบ่งเป็นห้อง 1 ห้อง 2 และห้อง 3">';
+  s+=R(T,T,Wd-2*T,2.8,'r3')+R(T,3.05,2.5,2.8,'r1')+R(2.75,3.05,1.6,2.8,'r2');
+  // ผนัง
+  s+='<path class="wall" fill-rule="evenodd" d="M'+X(0)+' '+Y(0)+'H'+X(Wd)+'V'+Y(Dp)+'H'+X(0)+'ZM'+X(T)+' '+Y(T)+'V'+Y(Dp-T)+'H'+X(Wd-T)+'V'+Y(T)+'Z"/>';
+  s+=R(T,2.95,Wd-2*T,P,'wall')+R(2.65,3.05,P,2.8,'wall');
+  // ช่องเปิดในผนัง
+  s+=R(T,0,2.8,T,'paper')+R(3.05,0,1.3,T,'paper')+R(.2,Dp-T,.8,T,'paper')+R(1.1,Dp-T,1.5,T,'paper')+R(0,.7,T,1,'paper')+R(Wd-T,3.6,T,2,'paper');
+  s+=R(3.4,2.95,.85,P,'paper')+R(2.65,3.1,P,.9,'paper');
+  // กระจก
+  s+=L(T,T/2,2.95,T/2,'glass')+L(1.05,0,1.05,T,'thin')+L(2.0,0,2.0,T,'thin')+L(3.05,T/2,4.35,T/2,'glass')+L(3.6,0,3.6,T,'thin');
+  s+=L(T/2,.7,T/2,1.7,'glass')+L(Wd-T*.35,3.6,Wd-T*.35,5.6,'glass')+L(Wd-T*.75,3.6,Wd-T*.75,5.6,'glass')+L(Wd-T,4.6,Wd,4.6,'thin');
+  // บล็อกแก้ว
+  for(var i=0;i<=8;i++)s+=L(1.1+i*.1875,Dp-T,1.1+i*.1875,Dp,'thin');
+  s+=L(1.1,Dp-T/2,2.6,Dp-T/2,'thin');
+  // ประตูหน้า
+  s+=L(.2,Dp-T,.2,Dp-T-.8,'thin')+'<path class="swing" d="M'+X(1)+' '+Y(Dp-T)+'A80 80 0 0 0 '+X(.2)+' '+Y(Dp-T-.8)+'"/>';
+  // ประตูหลัง
+  s+=L(4.35,T,4.35,T+.75,'thin')+'<path class="swing" d="M'+X(3.6)+' '+Y(T)+'A75 75 0 0 0 '+X(4.35)+' '+Y(T+.75)+'"/>';
+  // ทางโค้ง
+  s+='<path class="swing" d="M'+X(3.4)+' '+Y(3)+'A'+(.425*S)+' '+(.425*S)+' 0 0 1 '+X(4.25)+' '+Y(3)+'"/>';
+  s+='<path class="swing" d="M'+X(2.7)+' '+Y(3.1)+'A'+(.45*S)+' '+(.45*S)+' 0 0 1 '+X(2.7)+' '+Y(4)+'"/>';
+  // เฟอร์นิเจอร์
+  var F='<g class="furn" id="furn">'+[[.2,.9,2.1,1.5],[.2,.45,.4,.4],[.2,2.6,1.3,.35],[2.4,.6,2,1.9],[3.1,2.05,.8,.75],[2.8,5.25,1.5,.6],[2.8,4.2,.5,1],[.2,3.7,.85,1.25],[1.35,4.2,.6,.6],[1.6,5.4,.95,.38],[1.05,3.85,1.35,1.4]].map(function(f){return R(f[0],f[1],f[2],f[3],'furn')}).join('')+'<circle class="furn" cx="'+X(2.7)+'" cy="'+Y(1.4)+'" r="15"/>'+[4.35,4.75,5.15].map(function(z){return '<circle class="furn" cx="'+X(3.45)+'" cy="'+Y(z)+'" r="9"/>'}).join('')+'</g>';
+  s+=F;
+  // ป้ายห้อง
+  s+=TX(2.9,1.55,'ห้อง 3','lbl')+TX(2.9,1.55+.3,'13.5 ตร.ม. · นั่งเล่น/นอน','lbl2');
+  s+=TX(1.4,5.15,'ห้อง 1','lbl')+TX(1.4,5.15+.28,'8.1 ตร.ม.','lbl2');
+  s+=TX(3.55,3.45+.05,'ห้อง 2','lbl')+TX(3.55,3.45+.33,'5.4 ตร.ม.','lbl2');
+  s+=TX(1.55,-.12,'กระจกบานใหญ่','note')+TX(3.7,-.12,'ประตู','note')+TX(1.6,Dp+.3,'บล็อกแก้ว','note')+TX(.6,Dp+.3,'ประตู','note');
+  s+=TX(Wd+.12,3.5,'บานเลื่อน','note','start')+TX(-.08,1.2,'หน้าต่าง','note','end');
+  // มิติ
+  s+=dimH(0,3,-.38,'3.00')+dimH(3,Wd,-.38,'1.50')+dimH(0,Wd,-.78,'4.50');
+  s+=dimV(-.35,0,3,'3.00')+dimV(-.35,3,Dp,'3.00')+dimV(-.8,0,Dp,'6.00');
+  s+=dimH(0,2.7,Dp+.55,'2.70')+dimH(2.7,Wd,Dp+.55,'1.80')+dimH(0,Wd,Dp+.95,'4.50');
+  s+=dimV(Wd+.45,3.6,5.6,'2.00',1)+dimV(Wd+.45,5.6,Dp,'0.40',1);
+  s+=TX(2.25,-1.02,'หลังบ้าน (วิวป่า)','lbl2')+TX(2.25,Dp+1.35,'ด้านหน้า','lbl2');
+  s+='<path class="dimln" d="M'+X(0)+' '+Y(Dp+1.5)+'h100M'+X(0)+' '+(Y(Dp+1.5)-5)+'v10M'+X(1)+' '+(Y(Dp+1.5)-5)+'v10"/><text class="dim" x="'+(X(0)+110)+'" y="'+(Y(Dp+1.5)+5)+'">1 ม.</text>';
+  return s+'</svg>';
+}
+function U(x){return x<=2.7?2.5:2.5-.4*(x-2.7)/1.8}
+function section(){
+  var ox=150,fy=270;function sx(x){return +(ox+x*S).toFixed(1)}function sy(h){return +(fy-h*S).toFixed(1)}
+  var s='<svg class="dwg" viewBox="0 0 760 400" role="img" aria-label="ภาพตัดแสดงเพดานราบ 2.5 เมตร แล้วลาดลงเหลือ 2.1 เมตร">';
+  s+='<path d="M20 '+sy(-.2)+'H740" class="thin"/><rect x="'+sx(0)+'" y="'+sy(0)+'" width="'+Wd*S+'" height="20" class="wall" opacity=".55"/>';
+  s+='<polygon class="roofp" points="'+[[-.6,U(-.6)],[2.7,2.5],[5.1,U(5.1)],[5.1,U(5.1)+.2],[2.7,2.7],[-.6,2.7]].map(function(p){return sx(p[0])+','+sy(p[1])}).join(' ')+'"/>';
+  s+='<polygon points="'+[[0,2.5],[2.7,2.5],[4.5,2.1],[4.5,2.07],[2.7,2.47],[0,2.47]].map(function(p){return sx(p[0])+','+sy(p[1])}).join(' ')+'" class="paper"/>';
+  s+='<rect x="'+sx(0)+'" y="'+sy(2.5)+'" width="'+T*S+'" height="'+2.5*S+'" class="wall"/>';
+  s+='<rect x="'+sx(2.65)+'" y="'+sy(2.5)+'" width="'+P*S+'" height="'+2.5*S+'" class="wall"/>';
+  s+='<rect x="'+sx(4.35)+'" y="'+sy(U(4.4))+'" width="'+T*S+'" height="'+(U(4.4)-1.9)*S+'" class="wall"/><line x1="'+sx(4.425)+'" y1="'+sy(1.9)+'" x2="'+sx(4.425)+'" y2="'+sy(0)+'" class="glass"/>';
+  s+='<rect x="'+sx(T)+'" y="'+sy(2.5)+'" width="'+(2.5*S)+'" height="'+2.5*S+'" class="r1" opacity=".7"/><rect x="'+sx(2.75)+'" y="'+sy(2.4)+'" width="'+1.6*S+'" height="'+2.4*S+'" class="r2" opacity=".7"/>';
+  s+='<text class="lbl" x="'+sx(1.4)+'" y="'+sy(1.35)+'" text-anchor="middle" style="font-size:20px">ห้อง 1</text><text class="lbl2" x="'+sx(1.4)+'" y="'+sy(1.05)+'" text-anchor="middle">เพดานเรียบ</text>';
+  s+='<text class="lbl" x="'+sx(3.55)+'" y="'+sy(1.35)+'" text-anchor="middle" style="font-size:20px">ห้อง 2</text><text class="lbl2" x="'+sx(3.55)+'" y="'+sy(1.05)+'" text-anchor="middle">เพดานลาด</text>';
+  s+='<text class="note" x="'+sx(2.9)+'" y="'+sy(3.15)+'">ลาด ≈ 12.5° (ลด 0.40 ม. ใน 1.80 ม.)</text>';
+  function dh(x0,x1,y,t){return '<path class="dimln" d="M'+sx(x0)+' '+y+'H'+sx(x1)+'M'+sx(x0)+' '+(y-6)+'v12M'+sx(x1)+' '+(y-6)+'v12"/><text class="dim" x="'+(sx(x0)+sx(x1))/2+'" y="'+(y-7)+'" text-anchor="middle">'+t+'</text>'}
+  function dv(x,h0,h1,t,r){var xx=sx(x);return '<path class="dimln" d="M'+xx+' '+sy(h0)+'V'+sy(h1)+'M'+(xx-6)+' '+sy(h0)+'h12M'+(xx-6)+' '+sy(h1)+'h12"/><text class="dim" x="'+(xx+(r?9:-9))+'" y="'+((sy(h0)+sy(h1))/2+5)+'" text-anchor="'+(r?'start':'end')+'">'+t+'</text>'}
+  s+=dh(0,2.7,sy(-.2)+38,'2.70')+dh(2.7,4.5,sy(-.2)+38,'1.80')+dv(-.2,0,2.5,'2.50')+dv(5.5,0,2.1,'2.10',1)+dv(4.6,0,1.9,'1.90',1);
+  return s+'</svg>';
+}
+$('planbox').innerHTML=plan();$('secbox').innerHTML=section();
+$('furnchk').addEventListener('change',function(){var f=document.getElementById('furn');if(f)f.style.display=this.checked?'':'none'});
+})();
+</script>
+
+</body></html>
